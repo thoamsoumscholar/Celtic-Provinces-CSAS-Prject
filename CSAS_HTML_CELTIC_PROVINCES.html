@@ -62,6 +62,20 @@
       text-align: center;
       background: #e1e8e4;
     }
+
+    .model-embed {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      aspect-ratio: 16 / 9;
+      margin-bottom: 1rem;
+    }
+
+    .model-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
   </style>
 </head>
 <body>
@@ -74,7 +88,7 @@
     <a href="#about">About</a>
     <a href="#Gaul">Where does Gaul fit in?</a>
     <a href="#Map">Map</a>
-    <a href="#3d Models">3D Models</a>
+    <a href="#3d-models">3D Models</a>
   </nav>
 
   <main>
@@ -98,9 +112,19 @@
       <p>Put Map here.</p>
     </section>
 
-    <section id="3d Models">
+    <section id="3d-models">
       <h2>Important artifact recreations</h2>
       <p>Put 3D models here.</p>
+      <div class="model-embed">
+        <iframe
+          src="https://www.thinglink.com/view/scene/2184350561581663076"
+          title="Aqueduct of Segovia"
+          allowfullscreen
+          allow="gyroscope; accelerometer; magnetometer"
+          loading="lazy">
+        </iframe>
+      </div>
+      <p><a href="https://www.thinglink.com/view/scene/2184350561581663076" target="_blank" rel="noopener noreferrer">View Aqueduct Model</a></p>
     </section>
 
   </main>
