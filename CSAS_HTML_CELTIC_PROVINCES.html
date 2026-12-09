@@ -29,32 +29,53 @@
       text-align: center;
     }
 
-    nav {
+    nav[role="tablist"] {
       display: flex;
       justify-content: center;
-      gap: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
       padding: 0.75rem;
       background: white;
       border-bottom: 1px solid #d7dfda;
     }
 
-    nav a {
+    nav button {
+      padding: 0.65rem 1rem;
+      border: 0;
+      border-radius: 6px;
       color: var(--primary);
+      background: transparent;
+      font: inherit;
       font-weight: bold;
-      text-decoration: none;
+      cursor: pointer;
+    }
+
+    nav button:hover,
+    nav button:focus-visible {
+      background: #edf3ef;
+    }
+
+    nav button[aria-selected="true"] {
+      color: white;
+      background: var(--primary);
     }
 
     main {
-      max-width: 900px;
+      max-width: 1100px;
       margin: 2rem auto;
       padding: 0 1.25rem;
     }
 
-    section {
+    section[role="tabpanel"] {
+      display: none;
       margin-bottom: 2rem;
       padding: 1.5rem;
       background: white;
       border-radius: 8px;
+    }
+
+    section[role="tabpanel"].active {
+      display: block;
     }
 
     footer {
@@ -76,6 +97,23 @@
       height: 100%;
       border: 0;
     }
+
+    .timeline-embed {
+      max-width: none;
+      height: 650px;
+      aspect-ratio: auto;
+    }
+
+    .timeline-embed iframe {
+      height: 650px;
+    }
+
+    @media (max-width: 700px) {
+      .timeline-embed,
+      .timeline-embed iframe {
+        height: 520px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -83,41 +121,50 @@
     <h1>Celtic Provinces</h1>
   </header>
 
-  <nav aria-label="Main navigation">
-    <a href="#Start">Start</a>
-    <a href="#about">About</a>
-    <a href="#Gaul">Where does Gaul fit in?</a>
-    <a href="#Map">Map</a>
-    <a href="#3d-models">3D Models</a>
+  <nav role="tablist" aria-label="Celtic Provinces sections">
+    <button id="tab-start" type="button" role="tab" aria-selected="true" aria-controls="Start" tabindex="0">Home</button>
+    <button id="tab-about" type="button" role="tab" aria-selected="false" aria-controls="about" tabindex="-1">About</button>
+    <button id="tab-gaul" type="button" role="tab" aria-selected="false" aria-controls="Gaul" tabindex="-1">Where does Gaul fit in?</button>
+    <button id="tab-map" type="button" role="tab" aria-selected="false" aria-controls="Map" tabindex="-1">Map</button>
+    <button id="tab-3d-models" type="button" role="tab" aria-selected="false" aria-controls="3d-models" tabindex="-1">3D Models</button>
   </nav>
 
   <main>
-    <section id="Start">
+    <section id="Start" role="tabpanel" aria-labelledby="tab-start" class="active">
       <h2>Welcome</h2>
-      <div class="model-embed">
+      <div class="model-embed timeline-embed">
         <iframe
           src='https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vQZlb-5xoYlJPTO5KRrIURrNPWIj9-WV87TmuYqVBtM2xy4Ogde_h0lHrg830Twi7Gk2iTwLRlKqKwE&font=Default&lang=en&initial_zoom=2&width=100%25&height=650' width='100%' height='650' webkitallowfullscreen mozallowfullscreen allowfullscreen frameborder='0'></iframe> 
       </div>
     </section>
 
-    <section id="about">
+    <section id="about" role="tabpanel" aria-labelledby="tab-about" hidden>
       <h2>About</h2>
       <p>Add History about Celtic provinces here.</p>
     </section>
 
-    <section id="Gaul">
+    <section id="Gaul" role="tabpanel" aria-labelledby="tab-gaul" hidden>
       <h2>Where does Gaul fit in?</h2>
       <p>Short blurb on Gaul's location and significance.</p>
     </section>
 
-    <section id="Map">
+    <section id="Map" role="tabpanel" aria-labelledby="tab-map" hidden>
       <h2>Important Locations</h2>
-      <p>Put Map here.</p>
+      <div class="map-embed">
+        <iframe
+          src="https://www.google.com/maps/d/u/1/embed?mid=1BZuhfZzgcoTjbRu3LlrqR8XyzGzqky4&ehbc=2E312F&noprof=1"
+          width="100%"
+          height="450"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy">
+        </iframe>
+      </div>
     </section>
 
-    <section id="3d-models">
+    <section id="3d-models" role="tabpanel" aria-labelledby="tab-3d-models" hidden>
       <h2>Important artifact recreations</h2>
-      <p>Put 3D models here.</p>
+      <p>The Aqueduct of Segovia was originally ordered to be built by Emperor Domitian between 86 and 91 AD. It was suspected to be finished either near the end of Trajan’s rule in 112 AD, or the Beginning of Hadrian’s rule in 117 AD, and was a crucial structure that transported water over 9 miles from the Rio Frio river to the city of Segovia. The aqueduct continued on as an important piece of the city until the mid nineteenth century and, although it has been repaired several times, it sits in excellent condition as of today. </p>
       <div class="model-embed">
         <iframe
           src="https://www.thinglink.com/view/scene/2184350561581663076"
@@ -129,6 +176,7 @@
       </div>
       <p><a href="https://www.thinglink.com/view/scene/2184350561581663076" target="_blank" rel="noopener noreferrer">View Aqueduct Model</a></p>
 
+    <p>The Gladius Hispaniensis was a sword used by the Roman military during the Roman Empire. It was a short sword that was used for stabbing and thrusting, and it was typically around 24 inches long. The Gladius Hispaniensis was a crucial weapon for the Roman military, and it played a significant role in their success on the battlefield. The sword was made from high-quality steel and was designed to be both durable and effective in combat.</p>
     <div class="model-embed">
         <iframe
           src="https://www.thinglink.com/view/scene/2185063473786913636"
@@ -139,13 +187,64 @@
         </iframe>
       </div>
       <p><a href="https://www.thinglink.com/view/scene/2185063473786913636" target="_blank" rel="noopener noreferrer">View Gladius Model</a></p>
-
+    </section>
 
   </main>
 
   <footer>
     <p>&copy; 2026 Celtic Provinces</p>
   </footer>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+    function activateTab(tab, updateUrl = true) {
+      tabs.forEach((item) => {
+        const active = item === tab;
+        item.setAttribute("aria-selected", String(active));
+        item.tabIndex = active ? 0 : -1;
+      });
+
+      panels.forEach((panel) => {
+        const active = panel.id === tab.getAttribute("aria-controls");
+        panel.hidden = !active;
+        panel.classList.toggle("active", active);
+      });
+
+      if (updateUrl) {
+        history.replaceState(null, "", "#" + tab.getAttribute("aria-controls"));
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        const currentIndex = tabs.indexOf(tab);
+        let nextIndex;
+
+        if (event.key === "ArrowRight") {
+          nextIndex = (currentIndex + 1) % tabs.length;
+        } else if (event.key === "ArrowLeft") {
+          nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+        } else if (event.key === "Home") {
+          nextIndex = 0;
+        } else if (event.key === "End") {
+          nextIndex = tabs.length - 1;
+        } else {
+          return;
+        }
+
+        event.preventDefault();
+        activateTab(tabs[nextIndex]);
+        tabs[nextIndex].focus();
+      });
+    });
+
+    const initialPanel = location.hash ? location.hash.slice(1) : "Start";
+    const initialTab = tabs.find((tab) => tab.getAttribute("aria-controls") === initialPanel);
+    activateTab(initialTab || tabs[0], false);
+  </script>
 </body>
 </html>
 
