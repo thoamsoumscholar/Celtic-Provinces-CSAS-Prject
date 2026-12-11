@@ -108,6 +108,50 @@
       height: 650px;
     }
 
+    .about-subsections {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .about-subsection {
+      padding: 1rem;
+      border: 1px solid #d7dfda;
+      border-radius: 6px;
+    }
+
+    .about-subsection h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .resource-grid h4 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .audio-section {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border: 1px solid #d7dfda;
+      border-radius: 6px;
+    }
+
+    .audio-section h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .audio-section audio {
+      width: 100%;
+      max-width: 640px;
+    }
+
     @media (max-width: 700px) {
       .timeline-embed,
       .timeline-embed iframe {
@@ -124,9 +168,10 @@
   <nav role="tablist" aria-label="Celtic Provinces sections">
     <button id="tab-start" type="button" role="tab" aria-selected="true" aria-controls="Start" tabindex="0">Home</button>
     <button id="tab-about" type="button" role="tab" aria-selected="false" aria-controls="about" tabindex="-1">About</button>
-    <button id="tab-gaul" type="button" role="tab" aria-selected="false" aria-controls="Gaul" tabindex="-1">Where does Gaul fit in?</button>
+    <button id="tab-game-concept" type="button" role="tab" aria-selected="false" aria-controls="game-concept" tabindex="-1">Game Concept</button>
     <button id="tab-map" type="button" role="tab" aria-selected="false" aria-controls="Map" tabindex="-1">Map</button>
     <button id="tab-3d-models" type="button" role="tab" aria-selected="false" aria-controls="3d-models" tabindex="-1">3D Models</button>
+    <button id="tab-sources" type="button" role="tab" aria-selected="false" aria-controls="sources" tabindex="-1">Sources</button>
   </nav>
 
   <main>
@@ -136,16 +181,87 @@
         <iframe
           src='https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vQZlb-5xoYlJPTO5KRrIURrNPWIj9-WV87TmuYqVBtM2xy4Ogde_h0lHrg830Twi7Gk2iTwLRlKqKwE&font=Default&lang=en&initial_zoom=2&width=100%25&height=650' width='100%' height='650' webkitallowfullscreen mozallowfullscreen allowfullscreen frameborder='0'></iframe> 
       </div>
+      <section class="audio-section" aria-labelledby="hadrian-audio-heading">
+        <h3 id="hadrian-audio-heading">Audio: Hadrian</h3>
+        <p>Listen to an audio overview about Emperor Hadrian and his impact on the Roman provinces.</p>
+        <audio controls preload="metadata">
+          <source src="hadrian.mp3.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </section>
     </section>
 
     <section id="about" role="tabpanel" aria-labelledby="tab-about" hidden>
       <h2>About</h2>
-      <p>Add History about Celtic provinces here.</p>
+      <div class="about-subsections">
+        <article class="about-subsection">
+          <h3>Resources</h3>
+          <div class="resource-grid">
+            <section aria-labelledby="resources-spain">
+              <h4 id="resources-spain">Spain</h4>
+              <p>Silver was a highly valuable resource in Roman Hispania and a major source of wealth for the Roman Empire. Mining regions across the Iberian Peninsula supplied significant amounts of silver for coinage, jewelry, and international trade. The Romans expanded and organized these mines using large workforces and specialized extraction techniques, while roads and settlements developed around productive mining areas. In this way, silver mining strengthened Roman control over Hispania and helped finance imperial government, military power, and economic activity.</p>
+            </section>
+            <section aria-labelledby="resources-britain">
+              <h4 id="resources-britain">Britain</h4>
+              <p>Lead was a significant resource in Roman Britannia that fueled both Rome's economy and everyday life. It was essential in the construction of water pipes, plumbing systems, and the creation of other building materials. As well as this, the silver found within lead ore was crucial to producing coinage. Furthermore, the mining industry in Roman Britannia established strong Roman control over the region by providing valuable resources to the Roman Empire and creating important industrial settlements in the region.</p>
+            </section>
+          </div>
+        </article>
+
+        <article class="about-subsection">
+          <h3>Language</h3>
+          <p>Celtic languages belonged to the Indo-European language family and developed into several regional branches. The peoples of Gaul spoke Continental Celtic languages, including Gaulish, while communities in Britain used Brittonic languages that later developed into Welsh, Cornish, and Breton. In the Iberian Peninsula, Celtic and Celtiberian languages developed alongside and blended with other local languages and cultures. Although few full texts survive, Celtic languages can be studied through inscriptions, personal names, place names, and references preserved in Roman and Greek writings. These sources show that Celtic identity was linguistically varied rather than a single, uniform language or culture.</p>
+          <p>Latin was not the ancestor of the Celtic, Germanic, and Italic language families in the same direct way. All of these groups separated from earlier Proto-Indo-European branches, and Latin later developed from the Italic branch. Over time, regional varieties of spoken Latin separated into the Romance languages, including Spanish, French, Italian, Portuguese, and Romanian. Germanic languages, such as English and German, developed from a separate Germanic branch and were influenced by Latin through Roman contact and later cultural exchange, but they did not evolve from Latin itself.</p>
+        </article>
+
+        <article class="about-subsection">
+          <h3>Archaeological Analysis</h3>
+          <p>Archaeologists study Celtic provinces through settlements, fortifications, mines, roads, coins, pottery, tools, weapons, jewelry, and burial practices. Objects such as those found in Roman-era Britain and Hispania reveal how communities participated in trade, local industry, and imperial systems. Archaeological evidence is interpreted alongside coins, inscriptions, and ancient written accounts, since no source provides a complete or fully unbiased view of the past. Excavation records, stratigraphy, and scientific dating methods also help researchers place findings in time and distinguish earlier Celtic traditions from later Roman influence.</p>
+          <h4>The Importance of Coins</h4>
+          <p>Coins are important archaeological evidence because they can help researchers date a site, trace trade and movement, and identify the rulers and governments that influenced a region. Details such as a coin's metal, mint mark, portraits, inscriptions, and symbols reveal information about imperial authority, propaganda, economic systems, and local artistic traditions. When coins are found in a recorded archaeological context, their position can also show whether a settlement was active at a particular time or experienced Roman expansion and control. Comparing hoards and individual finds across Britain, Hispania, Gaul, and the wider Roman Empire allows archaeologists to reconstruct regional economies and connections while recognizing that coin finds do not always represent ordinary daily life.</p>
+        </article>
+
+        <article class="about-subsection">
+          <h3>Ethics</h3>
+          <p>Looting is one of the greatest threats to archaeological research because it removes objects from their original context before archaeologists can record their location, association, and significance. An artifact taken from a site may be valuable to collectors, but without careful documentation it provides much less information about the people, date, trade networks, or beliefs connected to it. Illicit digging can also destroy burials, settlements, and monuments while encouraging violence, illegal markets, and the loss of cultural heritage. Ethical archaeology supports protecting sites, recording all finds, reporting discoveries to the proper authorities, purchasing antiquities only with legitimate provenance, and respecting the rights and interests of local communities.</p>
+        </article>
+
+        <article class="about-subsection">
+          <h3>Gaul</h3>
+          <p>Gaul occupied much of present-day France and parts of neighboring regions during the ancient world. It was home to many Celtic-speaking peoples organized into separate tribes, towns, and political networks rather than one unified kingdom. Roman conquest began under Julius Caesar in the first century BCE and culminated in Gaul becoming part of the Roman Empire. Roman rule brought urban centers, roads, trade, new technology, and the mixing of Roman and Celtic customs. Gaul helps connect the Celtic traditions of Britain and Iberia by showing how Roman expansion reshaped different provincial societies across western Europe.</p>
+        </article>
+      </div>
     </section>
 
-    <section id="Gaul" role="tabpanel" aria-labelledby="tab-gaul" hidden>
-      <h2>Where does Gaul fit in?</h2>
-      <p>Short blurb on Gaul's location and significance.</p>
+    <section id="game-concept" role="tabpanel" aria-labelledby="tab-game-concept" hidden>
+      <h2>Game Concept</h2>
+      <h3>Technical Approach</h3>
+      <p>Our concept requires a game engine, a way to code, and a way to create 3D models. Godot is a free engine that would make a suitable foundation for the project. It is similar to Unity, but it removes much of the complexity that can make Unity difficult to use. Blender is free 3D modeling and animation software with plenty of resources and tools for the scale of this concept. Visual Studio Code will be used for coding because it is already compatible with Godot.</p>
+
+      <h3>Gameplay</h3>
+      <p>The main idea is that the player manages a Celtic province of their choice. Each province has a different difficulty based on how stable it was during Roman rule. Hispania will be easy mode, Gaul will be medium mode, and Britannia will be hard mode. Similar to games such as <i>Civilization</i> and <i>City Skylines</i>, the player must manage various aspects of the chosen province, including defense, expansion, resources, city building, and the recreation of archaeological sites as they would have appeared during the time period.</p>
+    </section>
+
+    <section id="sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+      <h2>Sources</h2>
+      <h3>Works Cited</h3>
+      <ul>
+        <li>Centre, U. W. H. (n.d.). <i>Archaeological ensemble of Tarraco</i>. UNESCO World Heritage Centre. Retrieved December 10, 2026, from <a href="https://whc.unesco.org/en/list/875/" target="_blank" rel="noopener noreferrer">https://whc.unesco.org/en/list/875/</a></li>
+        <li>Hispania. (2022, March 12). <i>Wikipedia</i>. <a href="https://en.wikipedia.org/wiki/Hispania" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Hispania</a></li>
+        <li>Knight lab. (2013). <i>Timeline JS</i>. Timeline JS. <a href="https://timeline.knightlab.com/" target="_blank" rel="noopener noreferrer">https://timeline.knightlab.com/</a></li>
+        <li>London (Londinium) Roman settlement. (n.d.). <i>Roman Britain</i>. Retrieved December 10, 2026, from <a href="https://www.roman-britain.co.uk/places/londinium/" target="_blank" rel="noopener noreferrer">https://www.roman-britain.co.uk/places/londinium/</a></li>
+        <li>Longinus. (2026, May 15). <i>Rome in Hispania: The complete rise, conquest, and legacy of Roman Spain - History Rome</i>. History Rome. SolarAndalucia. <a href="https://history-rome.com/rome-in-hispania-the-complete-rise-conquest-and-legacy-of-roman-spain/" target="_blank" rel="noopener noreferrer">https://history-rome.com/rome-in-hispania-the-complete-rise-conquest-and-legacy-of-roman-spain/</a></li>
+        <li>Phoenician. (n.d.). <i>Corduba (Córdoba) – Livius.org</i>. Livius.org. Retrieved December 10, 2026, from <a href="https://www.livius.org/articles/place/corduba-cordoba/" target="_blank" rel="noopener noreferrer">https://www.livius.org/articles/place/corduba-cordoba/</a></li>
+        <li>Roman Britain. (n.d.). <i>Lead Mines in Roman Britain</i>. Roman Britain. Retrieved December 10, 2026, from <a href="https://www.roman-britain.co.uk/place-type/lead-mine/" target="_blank" rel="noopener noreferrer">https://www.roman-britain.co.uk/place-type/lead-mine/</a></li>
+        <li><i>Roman Britain | history, facts, &amp; map</i>. (2020, April 21). Encyclopedia Britannica. <a href="https://www.britannica.com/place/Roman-Britain" target="_blank" rel="noopener noreferrer">https://www.britannica.com/place/Roman-Britain</a></li>
+        <li>Roman Gaul. (2021, November 14). <i>Wikipedia</i>. <a href="https://en.wikipedia.org/wiki/Roman_Gaul" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Roman_Gaul</a></li>
+        <li><i>The rural settlement of Roman Britain: An online resource</i>. (n.d.). Archaeology Data Service. Retrieved December 10, 2026, from <a href="https://archaeologydataservice.ac.uk/archives/view/romangl/index.cfm" target="_blank" rel="noopener noreferrer">https://archaeologydataservice.ac.uk/archives/view/romangl/index.cfm</a></li>
+        <li>UNRV Roman History. (n.d.). <i>Camulodunum: Britain's first Roman capital</i>. UNRV.com. Retrieved December 10, 2026, from <a href="https://www.unrv.com/articles/camulodunum-britains-first-roman-capital.php" target="_blank" rel="noopener noreferrer">https://www.unrv.com/articles/camulodunum-britains-first-roman-capital.php</a></li>
+        <li>Wikimedia Commons. (2016). <i>Wikimedia Commons</i>. Wikimedia.org. <a href="https://commons.wikimedia.org/wiki/Main_Page" target="_blank" rel="noopener noreferrer">https://commons.wikimedia.org/wiki/Main_Page</a></li>
+        <li>Wikipedia Contributors. (2019, April 17). <i>Roman Britain</i>. Wikimedia Foundation. Wikipedia. <a href="https://en.wikipedia.org/wiki/Roman_Britain" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Roman_Britain</a></li>
+        <li>World, U. (2009). <i>Old town of Segovia and its aqueduct</i>. UNESCO.org. <a href="https://whc.unesco.org/en/list/311" target="_blank" rel="noopener noreferrer">https://whc.unesco.org/en/list/311</a></li>
+      </ul>
+      <h4?>A.I was used to aid in the creation of this cite. Specifically with the debugging process and the organization of information. The model used to assist the debugging and organiztion process is Microsoft Copilot.</h4>
     </section>
 
     <section id="Map" role="tabpanel" aria-labelledby="tab-map" hidden>
